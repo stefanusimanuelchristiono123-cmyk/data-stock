@@ -125,12 +125,62 @@ input[type=text]{font:inherit;color:var(--fg);background:var(--bg);border:1px so
 input[type=email],input[type=password]{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-width:0}
 .btn.sm{padding:4px 10px;font-size:12px}
 .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+/* tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;padding:10px 16px;font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--accent)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+body.op header .sub{display:none}
+.tabpane{display:flex;flex-direction:column;gap:16px}
+/* stock opname */
+.opbar{display:flex;flex-direction:column;gap:12px}
+.oprow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.oprow .field{flex:1 1 220px}
+.oprow input{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-size:13px;color:var(--muted)}
+.chip b{color:var(--fg);margin-left:4px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip[aria-pressed=true] b{color:var(--on-accent)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.prog{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+.prog b{color:var(--fg)}
+.prog .bar{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--ok)}
+.opact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.opact .l{display:flex;gap:8px;flex-wrap:wrap}
+.oplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:8px;align-items:start}
+.grp{grid-column:1/-1;font-family:var(--f-display);font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:12px 2px 0}
+.oc{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;min-width:0}
+.oc.done{border-left-color:var(--ok)}
+.oc.diff{border-left-color:var(--crit)}
+.oc .nm{font-weight:600;line-height:1.3}
+.oc .cd{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.oc .sys{grid-column:1/-1;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.oc .sys b{color:var(--fg)}
+.oc .res{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.oc .res .f{display:block;font-size:12px;color:var(--muted)}
+.oc .res .s{display:block;font-weight:700;font-size:16px}
+.s.neg{color:var(--crit)} .s.pos{color:var(--ok)} .s.zero{color:var(--muted)}
+.oc .res .sb{display:block;font-size:11px;color:var(--muted)}
+.qty{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.q{display:flex;flex-direction:column;gap:2px}
+.q span{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.03em}
+.q input{width:84px;font:inherit;font-size:16px;padding:8px 10px;text-align:right;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font-variant-numeric:tabular-nums}
+.q input:focus{border-color:var(--accent);outline:2px solid var(--accent-soft)}
+.q input:disabled{opacity:.7}
+.svst{font-size:11.5px;color:var(--muted);margin-left:auto;align-self:center}
+.svst.err{color:var(--crit)}
+.opmore{grid-column:1/-1;padding:16px;text-align:center;color:var(--muted)}
+.confirm{display:flex;flex-direction:column;gap:8px;border-radius:8px;padding:12px;background:var(--crit-soft);border:1px solid var(--crit)}
+.confirm p{margin:0}
+.btn.danger{background:var(--crit);border-color:var(--crit);color:#fff;font-weight:600}
 .drops{display:flex;flex-direction:column;gap:8px}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px)}
 #toast.on{opacity:1}
 @media (prefers-reduced-motion: reduce){#toast{transition:none}}
 @media (max-width:900px){.tools{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.field.grow{flex-basis:100%} #supplier{min-width:0;width:100%} .field.sup{flex-basis:100%} .strip{grid-template-columns:1fr 1fr} .st:first-child{grid-column:1/-1} .th{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:640px){.q input{width:76px} .oc{padding:10px} .field.grow{flex-basis:100%} #supplier{min-width:0;width:100%} .field.sup{flex-basis:100%} .strip{grid-template-columns:1fr 1fr} .st:first-child{grid-column:1/-1} .th{grid-template-columns:1fr 1fr 1fr}}
 </style>
 </head>
 <body>
@@ -155,6 +205,12 @@ input[type=email],input[type=password]{font:inherit;color:var(--fg);background:v
     <div class="stamp" id="stamp"><span>Stok: <b id="stDate">memuat…</b></span><span>Penjualan: <b class="per">…</b></span><span>Hari/bulan: <b>25</b></span><span class="who"><b id="who"></b><button class="btn sm" type="button" id="logout">Keluar</button></span></div>
   </header>
 
+  <nav class="tabs" role="tablist" aria-label="Menu">
+    <button type="button" role="tab" id="tbUmur" aria-selected="true" aria-controls="tabUmur">Umur Stok</button>
+    <button type="button" role="tab" id="tbOp" aria-selected="false" aria-controls="tabOp">Stock Opname</button>
+  </nav>
+
+  <div class="tabpane" id="tabUmur" role="tabpanel" aria-labelledby="tbUmur">
   <section class="tools">
     <div class="panel" aria-labelledby="upH">
       <div class="ph"><h2 id="upH">Data stok &amp; penjualan</h2><span class="hint" id="upInfo">Memuat data stok…</span></div>
@@ -221,6 +277,30 @@ input[type=email],input[type=password]{font:inherit;color:var(--fg);background:v
     <p id="count"></p>
     <p id="legend"></p>
   </div>
+  </div>
+
+  <div class="tabpane" id="tabOp" role="tabpanel" aria-labelledby="tbOp" hidden>
+    <section class="panel opbar" aria-label="Filter stock opname">
+      <div class="ph"><h2>Stock Opname</h2><span class="hint" id="opInfo"></span></div>
+      <div class="oprow">
+        <div class="field"><label for="opSup">Supplier</label><input id="opSup" type="text" list="opSupList" placeholder="Semua supplier (ketik / pilih)" autocomplete="off"><datalist id="opSupList"></datalist></div>
+        <div class="field"><label for="opQ">Cari nama / kode barang</label><input id="opQ" type="search" placeholder="mis. ROYCO, 64862445" autocomplete="off"></div>
+      </div>
+      <div class="chips" id="opChips" role="group" aria-label="Filter status"></div>
+      <div class="prog" id="opProg"></div>
+      <div class="opact">
+        <div class="l"><button class="btn primary" type="button" id="opExport">Export Excel</button></div>
+        <button class="btn" type="button" id="opNewBtn" hidden>Mulai opname baru</button>
+      </div>
+      <div class="confirm" id="opConfirm" hidden>
+        <p><b>Hapus semua isian stock opname?</b></p>
+        <p id="opConfirmTxt" class="hint"></p>
+        <div class="prow"><button class="btn danger" type="button" id="opNewYes">Ya, kosongkan &amp; mulai baru</button><button class="btn" type="button" id="opNewNo">Batal</button></div>
+      </div>
+      <p class="hint" id="opRO" hidden>Anda masuk sebagai pembaca: bisa melihat dan export hasil opname, tetapi yang mengisi hanya admin.</p>
+    </section>
+    <div class="oplist" id="opList"></div>
+  </div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -274,7 +354,12 @@ function parseStockSheets(sheets) {
       if (sup) { if (!(sup in supIdx)) { supIdx[sup] = sups.length; sups.push(sup); } si = supIdx[sup]; }
       const t = g(r, 'TANGGAL');
       if (t instanceof Date && t.getFullYear() > 2000 && (!maxDate || t > maxDate)) maxDate = t;
-      out.push([kode, S(g(r, 'NAMA BARANG')), si, stok, parts.join(' '), bigU, bigSz, u[1] || 'PCS']);
+      // satuan tengah (mis. LUSIN/PAK/TOP) untuk kotak isian stock opname: [[nama, isi PCS], ...]
+      const mid = [];
+      for (let k = 4; k >= 2; k--) if (sz[k] > 0 && u[k] && u[k] !== bigU && sz[k] < bigSz && sz[k] > 1 && !mid.some(m => m[0] === u[k])) mid.push([u[k], sz[k]]);
+      const rowOut = [kode, S(g(r, 'NAMA BARANG')), si, stok, parts.join(' '), bigU, bigSz, u[1] || 'PCS'];
+      if (mid.length) rowOut.push(mid);
+      out.push(rowOut);
     }
     if (!out.length) throw new Error('Sheet "' + name + '" tidak berisi baris SKU.');
     return {sheet: name, rows: out, suppliers: sups, check, dup, maxDate};
@@ -395,7 +480,7 @@ async function api(url, opts = {}, retry = true){
   return r;
 }
 const CACHE_KEY = 'umurstok_cache', SALES_CACHE_KEY = 'umurstok_sales_cache';
-function clearLocalData(){ [SESSION_KEY, CACHE_KEY, SALES_CACHE_KEY, 'umurstok_th'].forEach(k => { try { localStorage.removeItem(k); } catch(e) {} }); }
+function clearLocalData(){ [SESSION_KEY, CACHE_KEY, SALES_CACHE_KEY, 'umurstok_th', 'umurstok_opname_cache'].forEach(k => { try { localStorage.removeItem(k); } catch(e) {} }); }
 async function logout(){
   try { if (SESSION) await fetch(`${CONFIG.SUPABASE_URL}/auth/v1/logout`, {method:'POST', headers:{...keyHeader(), Authorization:'Bearer ' + SESSION.access_token}}); } catch(e) {}
   clearLocalData(); location.reload();
@@ -628,7 +713,7 @@ function applyStock(s){
   $('stDate').textContent = fmtDate(s.meta.date);
   updateUpInfo();
 }
-function refreshAll(){ build(); DMAP = new Map(DATA.map(d => [d.k, d])); classify(); fillSuppliers(); render(); }
+function refreshAll(){ build(); DMAP = new Map(DATA.map(d => [d.k, d])); STOCK_MAP = STOCK ? new Map(STOCK.rows.map(r => [r[0], r])) : new Map(); classify(); fillSuppliers(); render(); opRebuild(); }
 function applySales(s){
   SALES = s.rows; SALES_META = s.meta; salesGen = s.meta.gen;
   document.querySelectorAll('.per').forEach(e => e.textContent = s.meta.period || '—');
@@ -867,13 +952,266 @@ async function startApp(){
     $('upInfo').textContent = 'Data stok tidak bisa dimuat';
     emptyTable('Data stok tidak bisa dimuat', 'Periksa koneksi internet, lalu muat ulang halaman.');
   }
+  $('opNewBtn').hidden = !IS_UPLOADER; $('opRO').hidden = IS_UPLOADER;
+  setTab(TAB);
+  opSync();
 }
 // Saat tab dibuka lagi, ambil data terbaru kalau ada yang upload dari komputer lain.
 document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState !== 'visible' || !SESSION || $('app').hidden) return;
   try { const m = await store.get('stock_meta'); if (m && m.gen !== loadedGen) await loadStock(); } catch (e) {}
   try { const m = await store.get('sales_meta'); if (m && m.gen !== salesGen) await loadSales(); } catch (e) {}
+  if (TAB === 'op') opSync();
 });
+
+// ======================= STOCK OPNAME =======================
+// Isian per SKU disimpan di tabel umur_stok dengan key "opname:<KODE>".
+// Nilai: {q:[jumlah per satuan], un:[nama satuan], us:[isi PCS per satuan], fis, sys (stok sistem dikunci), sd (tgl stok), at, by, ses}
+let TAB = 'umur'; try { TAB = localStorage.getItem('umurstok_tab') || 'umur'; } catch(e) {}
+let STOCK_MAP = new Map();
+const opS = {sup:'', q:'', f:'all', shown:60};
+let OP = new Map(), OP_SES = null, OP_SYNC = null, OP_ITEMS = [], OP_SUPS = [];
+const OP_CACHE = 'umurstok_opname_cache';
+const opTimers = new Map(), opFailed = new Set();
+
+function setTab(t){
+  TAB = t === 'op' ? 'op' : 'umur';
+  try { localStorage.setItem('umurstok_tab', TAB); } catch(e) {}
+  $('tabUmur').hidden = TAB !== 'umur'; $('tabOp').hidden = TAB !== 'op';
+  $('tbUmur').setAttribute('aria-selected', TAB === 'umur'); $('tbOp').setAttribute('aria-selected', TAB === 'op');
+  document.body.classList.toggle('op', TAB === 'op');
+  if (TAB === 'op') opRender();
+}
+$('tbUmur').addEventListener('click', () => setTab('umur'));
+$('tbOp').addEventListener('click', () => { setTab('op'); opSync(); });
+
+function unitsOf(k){
+  const t = STOCK_MAP.get(k); if (!t) return [['PCS', 1]];
+  const list = [];
+  if ((t[6] || 1) > 1) list.push([t[5], t[6]]);
+  (t[8] || []).forEach(m => list.push(m));
+  list.push([t[7] || 'PCS', 1]);
+  return list;
+}
+function entUnits(k){ const en = OP.get(k); return en && en.un ? en.un.map((u, i) => [u, en.us[i]]) : unitsOf(k); }
+function breakdown(pcs, units){
+  if (pcs == null) return '';
+  let rest = Math.abs(pcs); const parts = [];
+  units.forEach(([u, sz], i) => { const n = i === units.length - 1 ? rest : Math.floor(rest / sz); if (n) parts.push(`${int(n)} ${u}`); rest -= n * sz; });
+  return (pcs < 0 ? '−' : '') + (parts.join(' ') || '0');
+}
+function opRebuild(){
+  OP_ITEMS = DATA.filter(d => d.stok != null)
+    .sort((a, b) => a.s.localeCompare(b.s, 'id') || a.n.localeCompare(b.n, 'id'));
+  OP_SUPS = [...new Set(OP_ITEMS.map(d => d.s))];
+  $('opSupList').innerHTML = OP_SUPS.map(s => `<option value="${esc(s)}"></option>`).join('');
+  if (TAB === 'op') opRender();
+}
+function opBase(){
+  const s = opS.sup.trim().toLowerCase(), q = opS.q.trim().toLowerCase();
+  let sm = null;
+  if (s) { const ex = OP_SUPS.find(x => x.toLowerCase() === s); sm = new Set(ex ? [ex] : OP_SUPS.filter(x => x.toLowerCase().includes(s))); }
+  return OP_ITEMS.filter(d => (!sm || sm.has(d.s)) && (!q || d.n.toLowerCase().includes(q) || d.k.toLowerCase().includes(q)));
+}
+const opIsDiff = d => { const en = OP.get(d.k); return !!en && en.fis !== en.sys; };
+function opFiltered(base){
+  base = base || opBase();
+  if (opS.f === 'todo') return base.filter(d => !OP.has(d.k));
+  if (opS.f === 'done') return base.filter(d => OP.has(d.k));
+  if (opS.f === 'diff') return base.filter(opIsDiff);
+  return base;
+}
+function opCounts(){
+  const base = opBase();
+  const done = base.filter(d => OP.has(d.k)).length, diff = base.filter(opIsDiff).length;
+  const chips = [['all','Semua',base.length],['todo','Belum diisi',base.length - done],['done','Sudah diisi',done],['diff','Ada selisih',diff]];
+  $('opChips').innerHTML = chips.map(([k,l,n]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${opS.f===k}">${l}<b>${int(n)}</b></button>`).join('');
+  const pct = base.length ? Math.round(done / base.length * 100) : 0;
+  $('opProg').innerHTML = `<span>Sudah dihitung <b>${int(done)}</b> dari <b>${int(base.length)}</b> SKU (${pct}%)${diff ? ` · <b>${int(diff)}</b> ada selisih` : ''}</span><span class="bar"><i style="width:${pct}%"></i></span>`;
+  return base;
+}
+let opCountT = null; function opCountsSoon(){ clearTimeout(opCountT); opCountT = setTimeout(opCounts, 250); }
+
+function opResHTML(k){
+  const en = OP.get(k);
+  if (!en) return `<span class="f">Fisik</span><span class="s zero">—</span>`;
+  const df = en.fis - en.sys, cls = df < 0 ? 'neg' : df > 0 ? 'pos' : 'zero';
+  const units = entUnits(k);
+  return `<span class="f">Fisik ${int(en.fis)} PCS</span><span class="s ${cls}">${df > 0 ? '+' : df < 0 ? '−' : ''}${int(Math.abs(df))} PCS</span>${Math.abs(df) >= (units[0][1] || 1) && units.length > 1 ? `<span class="sb">${df > 0 ? '+' : ''}${breakdown(df, units)}</span>` : ''}`;
+}
+function opSysHTML(d){
+  const en = OP.get(d.k);
+  const sys = en ? en.sys : d.stok, units = entUnits(d.k);
+  const bd = units.length > 1 && sys !== 0 ? ` · ${breakdown(sys, units)}` : '';
+  return `Sistem: <b>${int(sys)} PCS</b>${bd}` + (en ? ` · dikunci per ${fmtDate(en.sd)}` : '');
+}
+function opCard(d){
+  const en = OP.get(d.k), units = entUnits(d.k), ro = !IS_UPLOADER;
+  const cls = en ? (en.fis !== en.sys ? 'diff' : 'done') : '';
+  const st = opFailed.has(d.k) ? '<span class="svst err">Belum tersimpan</span>' : '<span class="svst"></span>';
+  return `<div class="oc ${cls}" data-k="${esc(d.k)}">
+    <div><div class="nm">${esc(d.n)}</div><div class="cd">${esc(d.k)}</div></div>
+    <div class="res">${opResHTML(d.k)}</div>
+    <div class="sys">${opSysHTML(d)}</div>
+    <div class="qty">${units.map(([u], i) => `<label class="q"><span>${esc(u)}</span><input type="number" inputmode="numeric" min="0" step="1" data-i="${i}" value="${en && en.q[i] != null ? en.q[i] : ''}" aria-label="${esc(u)} ${esc(d.n)}"${ro ? ' disabled' : ''}></label>`).join('')}${st}</div>
+  </div>`;
+}
+let opObs = null;
+function opRender(){
+  if (!STOCK) { $('opList').innerHTML = `<div class="opmore">Belum ada data stok. Upload file stok di tab Umur Stok.</div>`; $('opChips').innerHTML = ''; $('opProg').innerHTML = ''; return; }
+  $('opInfo').textContent = `Stok sistem per ${fmtDate(STOCK.meta.date)}`;
+  if (document.activeElement !== $('opSup')) $('opSup').value = opS.sup;
+  const list = opFiltered(opCounts());
+  opS.shown = 60; opPaint(list);
+}
+function opPaint(list){
+  window._opList = list;
+  let html = '', last = null;
+  list.slice(0, opS.shown).forEach(d => { if (d.s !== last) { html += `<div class="grp">${esc(d.s)}</div>`; last = d.s; } html += opCard(d); });
+  if (!list.length) html = `<div class="opmore">Tidak ada barang yang cocok dengan filter ini.</div>`;
+  else if (list.length > opS.shown) html += `<div class="opmore" id="opMore">Menampilkan ${int(opS.shown)} dari ${int(list.length)} barang · gulir ke bawah untuk memuat lagi</div>`;
+  $('opList').innerHTML = html;
+  if (opObs) opObs.disconnect();
+  const more = $('opMore');
+  if (more && 'IntersectionObserver' in window) {
+    opObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { opS.shown += 60; opAppend(); } }, {rootMargin: '600px'});
+    opObs.observe(more);
+  } else if (more) { more.textContent = 'Muat lebih banyak'; more.style.cursor = 'pointer'; more.onclick = () => { opS.shown += 60; opAppend(); }; }
+}
+function opAppend(){
+  // tambah kartu tanpa menggambar ulang yang sudah ada (supaya isian yang sedang diketik tidak hilang)
+  const list = window._opList || [], box = $('opList'), more = $('opMore');
+  const start = box.querySelectorAll('.oc').length;
+  let last = start ? list[start - 1].s : null, html = '';
+  list.slice(start, opS.shown).forEach(d => { if (d.s !== last) { html += `<div class="grp">${esc(d.s)}</div>`; last = d.s; } html += opCard(d); });
+  if (more) more.insertAdjacentHTML('beforebegin', html);
+  if (more && list.length <= opS.shown) { if (opObs) opObs.disconnect(); more.remove(); }
+  else if (more) more.textContent = `Menampilkan ${int(opS.shown)} dari ${int(list.length)} barang · gulir ke bawah untuk memuat lagi`;
+}
+function opUpdateCard(card, k){
+  const d = DMAP.get(k); if (!d) return;
+  const en = OP.get(k);
+  card.className = 'oc ' + (en ? (en.fis !== en.sys ? 'diff' : 'done') : '');
+  card.querySelector('.res').innerHTML = opResHTML(k);
+  card.querySelector('.sys').innerHTML = opSysHTML(d);
+}
+function opStatus(k, text, err){
+  const card = $('opList').querySelector(`.oc[data-k="${CSS.escape(k)}"]`); if (!card) return;
+  const s = card.querySelector('.svst'); s.textContent = text; s.classList.toggle('err', !!err);
+}
+
+// filter events
+let opT1, opT2;
+$('opSup').addEventListener('input', e => { clearTimeout(opT1); opT1 = setTimeout(() => { opS.sup = e.target.value; opRender(); }, 150); });
+$('opQ').addEventListener('input', e => { clearTimeout(opT2); opT2 = setTimeout(() => { opS.q = e.target.value; opRender(); }, 150); });
+$('opChips').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; opS.f = b.dataset.f; opRender(); });
+
+// isian
+$('opList').addEventListener('input', e => {
+  const inp = e.target; if (!inp.dataset || inp.dataset.i == null || !IS_UPLOADER) return;
+  const card = inp.closest('.oc'), k = card.dataset.k, d = DMAP.get(k); if (!d) return;
+  const vals = [...card.querySelectorAll('input[data-i]')].map(x => x.value.trim() === '' ? null : Math.max(0, Math.floor(+x.value) || 0));
+  if (vals.every(v => v === null)) OP.delete(k);
+  else {
+    let en = OP.get(k);
+    if (!en) { const u = unitsOf(k); en = {sys: d.stok, sd: STOCK.meta.date, un: u.map(x => x[0]), us: u.map(x => x[1])}; }   // kunci stok sistem saat pertama diisi
+    en = {...en, q: vals, fis: vals.reduce((s, v, i) => s + (v || 0) * en.us[i], 0), at: new Date().toISOString(), by: SESSION ? SESSION.email : '', ses: OP_SES};
+    OP.set(k, en);
+  }
+  opUpdateCard(card, k); opCountsSoon();
+  opStatus(k, 'Menyimpan…');
+  clearTimeout(opTimers.get(k)); opTimers.set(k, setTimeout(() => opWrite(k), 700));
+});
+async function opWrite(k){
+  opTimers.delete(k);
+  const en = OP.get(k);
+  const value = en ? {...en, ses: OP_SES} : {cleared: true, ses: OP_SES, at: new Date().toISOString(), by: SESSION ? SESSION.email : ''};
+  try {
+    await store.set('opname:' + k, value);
+    opFailed.delete(k); opStatus(k, 'Tersimpan ✓'); opCacheSave();
+  } catch (e) {
+    opFailed.add(k); opStatus(k, 'Belum tersimpan, dicoba lagi…', true);
+    setTimeout(() => { if (opFailed.has(k) && !opTimers.has(k)) opWrite(k); }, 15000);
+  }
+}
+function opCacheSave(){ try { localStorage.setItem(OP_CACHE, JSON.stringify({ses: OP_SES, sync: OP_SYNC, rows: [...OP]})); } catch(e) {} }
+
+// sinkron dari Supabase: hanya mengambil isian yang berubah sejak sinkron terakhir (hemat egress)
+let opSyncing = false;
+async function opSync(){
+  if (opSyncing || !SESSION) return; opSyncing = true;
+  try {
+    const m = await store.get('opname_meta');
+    const ses = (m && m.ses) || 's0';
+    if (ses !== OP_SES) {
+      OP = new Map(); OP_SYNC = null; OP_SES = ses;
+      try { const c = JSON.parse(localStorage.getItem(OP_CACHE) || 'null'); if (c && c.ses === ses) { OP = new Map(c.rows); OP_SYNC = c.sync; } } catch(e) {}
+    }
+    let changed = false;
+    for (let off = 0; ; off += 1000) {
+      const url = `${CONFIG.SUPABASE_URL}/rest/v1/${CONFIG.TABLE}?key=like.opname:*&select=key,value,updated_at&order=updated_at.asc,key.asc&limit=1000&offset=${off}` + (OP_SYNC ? `&updated_at=gte.${encodeURIComponent(OP_SYNC)}` : '');
+      const rows = await (await api(url)).json();
+      for (const r of rows) {
+        const k = r.key.slice(7), v = r.value || {};
+        if (!OP_SYNC || r.updated_at > OP_SYNC) OP_SYNC = r.updated_at;
+        if (opTimers.has(k) || opFailed.has(k)) continue;           // isian lokal yang belum terkirim menang
+        if (v.ses !== ses || v.cleared) { if (OP.delete(k)) changed = true; continue; }
+        const old = OP.get(k); if (!old || old.at !== v.at) { OP.set(k, v); changed = true; }
+      }
+      if (rows.length < 1000) break;
+    }
+    opCacheSave();
+    if (changed && TAB === 'op') {
+      const ae = document.activeElement;
+      if (ae && ae.closest && ae.closest('#opList')) opCounts(); else opRender();
+    } else if (TAB === 'op') opCounts();
+  } catch (e) { /* koneksi gagal: coba lagi di sinkron berikutnya */ }
+  finally { opSyncing = false; }
+}
+setInterval(() => { if (TAB === 'op' && SESSION && document.visibilityState === 'visible' && !$('app').hidden) opSync(); }, 60000);
+
+// export Excel
+$('opExport').addEventListener('click', () => {
+  if (!STOCK) return;
+  if (typeof XLSX === 'undefined') { toast('Pembaca Excel gagal dimuat. Muat ulang halaman.'); return; }
+  const list = opFiltered();
+  const aoa = [['Supplier','Kode','Nama Barang','Stok Sistem (PCS)','Tanggal Stok Sistem','Rincian Fisik','Stok Fisik (PCS)','Selisih (PCS)','Waktu Diisi','Diisi Oleh']];
+  list.forEach(d => {
+    const en = OP.get(d.k);
+    if (en) aoa.push([d.s, d.k, d.n, en.sys, fmtDate(en.sd), en.un.map((u, i) => `${en.q[i] != null ? en.q[i] : 0} ${u}`).join(', '), en.fis, en.fis - en.sys, fmtDT(en.at), en.by]);
+    else aoa.push([d.s, d.k, d.n, d.stok, fmtDate(STOCK.meta.date), '', '', '', '', '']);
+  });
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = [28,14,42,16,16,26,16,14,18,24].map(w => ({wch: w}));
+  ws['!autofilter'] = {ref: `A1:J${aoa.length}`};
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Stock Opname');
+  const t = new Date(), ds = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+  XLSX.writeFile(wb, `Stock Opname ${ds}.xlsx`);
+  toast(`${int(list.length)} baris di-export.`);
+});
+
+// mulai opname baru (admin)
+$('opNewBtn').addEventListener('click', () => {
+  const n = [...OP.keys()].length;
+  $('opConfirmTxt').textContent = `${int(n)} SKU yang sudah diisi akan dikosongkan untuk semua orang. Pastikan hasil sebelumnya sudah di-export.`;
+  $('opConfirm').hidden = false; $('opNewBtn').hidden = true;
+});
+$('opNewNo').addEventListener('click', () => { $('opConfirm').hidden = true; $('opNewBtn').hidden = !IS_UPLOADER; });
+$('opNewYes').addEventListener('click', async () => {
+  const btn = $('opNewYes'); btn.disabled = true; btn.textContent = 'Mengosongkan…';
+  const ses = 'o' + Date.now().toString(36);
+  try {
+    await store.set('opname_meta', {ses, startedAt: new Date().toISOString(), by: SESSION ? SESSION.email : ''});
+    await api(`${CONFIG.SUPABASE_URL}/rest/v1/${CONFIG.TABLE}?key=like.opname:*`, {method: 'DELETE', headers: {'Prefer': 'return=minimal'}});
+    opTimers.forEach(clearTimeout); opTimers.clear(); opFailed.clear();
+    OP = new Map(); OP_SES = ses; OP_SYNC = null; opCacheSave();
+    $('opConfirm').hidden = true; $('opNewBtn').hidden = false; opRender();
+    toast('Opname baru dimulai. Semua isian sudah dikosongkan.');
+  } catch (e) {
+    toast('Gagal mengosongkan: ' + (e && e.message ? e.message : e));
+  } finally { btn.disabled = false; btn.textContent = 'Ya, kosongkan & mulai baru'; }
+});
+
 $('logout').addEventListener('click', logout);
 $('lform').addEventListener('submit', async e => {
   e.preventDefault();
